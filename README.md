@@ -1,11 +1,12 @@
-# Madras Modern Tourism – backend (Django)
+# backend_madras-modern-tourism
+
+Madras Modern Tourism – backend (Django).
 
 Admin for the tour packages and a read-only JSON API the website reads.
 
 ## Run on your computer
 
 ```bash
-cd backend
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py load_packages      # loads the website's current 21 packages (safe to run again)
@@ -95,7 +96,7 @@ API (POST): `/api/accounts/register/`, `/api/accounts/login/` (10 wrong tries pe
 
 ## How the website uses it
 
-The Next.js server (not the visitor's browser) reads the API, in `frontend/app/lib/backend.ts`:
+The website (Next.js, in the madras-modern-tourism repo) reads the API on its server, in `frontend/app/lib/backend.ts`:
 
 - Pages are refreshed from the backend at most every **60 seconds**, so an admin change shows on the site within about a minute.
 - If the backend is not running, every section quietly uses the data built into the frontend, so the site always looks the same.
@@ -104,7 +105,7 @@ The Next.js server (not the visitor's browser) reads the API, in `frontend/app/l
 
 ## Deploy (core.madrasmoderntourism.com)
 
-`.github/workflows/deploy-backend.yml` runs on every push to `assistant-frontend` that changes `backend/`:
+`.github/workflows/deploy.yml` runs on every push to `main` (README-only changes are skipped):
 tests first (nothing is deployed if they fail), then upload over SSH as the CloudPanel site user, `pip install`,
 `migrate`, `collectstatic`, and a graceful Gunicorn reload on `127.0.0.1:8000` (CloudPanel's Nginx forwards the
 domain to it; a `@reboot` cron entry starts it after a server restart). On the first deploy it creates `.env`
